@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<script>
+(function () {
+  var url = new URL(window.location.href);
+  var source = url.searchParams.get('utm_source');
+  if (source && /^(?:www\.)?chatgpt(?:\.com)?$/i.test(source)) {
+    url.searchParams.delete('utm_source');
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+  }
+})();
+</script>
 <title>Big Tech | Celulares e informática em Porto Alegre — prévia</title>
 <meta name="description" content="Big Tech: assistência técnica, compra e venda de celulares, computadores e notebooks em Porto Alegre. Atendimento e negociação pelo WhatsApp.">
 <style>
