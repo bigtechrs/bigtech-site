@@ -132,12 +132,12 @@ footer .instagram-link:hover{text-decoration:underline}
 @media(max-width:550px){nav .instagram-link{min-height:36px}footer .wrap{align-items:flex-start;flex-direction:column;gap:8px}}
 
 /* Fotografias aprovadas — tratamento roxo na própria página. */
-#view-inicio .choice-art.choice-photo{display:block;background:#260343}
-#view-inicio .choice-photo::before{display:none}
-#view-inicio .choice-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(74,10,122,.40),rgba(73,10,119,.24) 55%,rgba(54,5,91,.36));pointer-events:none}
-#view-inicio .choice-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:brightness(.95) contrast(1.04) saturate(.85)}
-#view-inicio .choice-photo .pc-photo{object-position:center 53%;filter:brightness(.92) contrast(1.05) saturate(.83)}
-#view-inicio .choice-photo .mobile-photo{object-position:center 64%}
+.choice-art.choice-photo{display:block;background:#260343}
+.choice-photo::before{display:none}
+.choice-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(74,10,122,.40),rgba(73,10,119,.24) 55%,rgba(54,5,91,.36));pointer-events:none}
+.choice-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:brightness(.95) contrast(1.04) saturate(.85)}
+.choice-photo .pc-photo{object-position:center 53%;filter:brightness(.92) contrast(1.05) saturate(.83)}
+.choice-photo .mobile-photo{object-position:center 64%}
 /* Instagram visível no cabeçalho, sem abrir o menu. */
 .header-actions{display:flex;align-items:center;gap:16px;flex-shrink:0}
 header .header-instagram{color:var(--lime);min-height:44px;min-width:44px;justify-content:center;border-radius:8px;font-size:14px;padding:0 5px}
@@ -237,6 +237,12 @@ body:has(.service-dialog[open]){overflow:hidden}
 <section class="contact" id="informatica-contato"><div class="wrap"><div><h2>Precisa de ajuda com seu computador?</h2><p>Informe se é um computador ou notebook, o modelo e o problema ou serviço desejado.</p></div><div class="contact-box"><b>WhatsApp comercial · Informática</b><small>(51) 99272-0934</small><a class="btn" href="https://wa.me/5551992720934?text=Ol%C3%A1%2C%20Big%20Tech%21%20Vim%20pelo%20site%20e%20gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20meu%20computador%20ou%20notebook." target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#bt-whatsapp"></use></svg><span>Solicitar avaliação</span> <svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#bt-externo"></use></svg></a><a class="instagram-link contact-instagram" href="https://www.instagram.com/bigtechrs/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Big Tech: @bigtechrs (abre em nova aba)"><svg class="instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg><span>@bigtechrs</span></a></div></div></section></div></main><footer><div class="wrap"><span>© 2026 Big Tech · Porto Alegre, RS</span><a class="instagram-link footer-instagram" href="https://www.instagram.com/bigtechrs/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Big Tech: @bigtechrs (abre em nova aba)"><svg class="instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg><span>@bigtechrs</span></a><span>bigtechrs.com.br · Rascunho para revisão</span></div></footer>
 <a class="floating-whatsapp" href="https://wa.me/5551992720934?text=Ol%C3%A1%2C%20Big%20Tech%21%20Vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento." target="_blank" rel="noopener noreferrer" aria-label="Fale com a Big Tech pelo WhatsApp" title="Fale com a Big Tech pelo WhatsApp"><svg class="float-wa-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#bt-whatsapp"></use></svg><span>WhatsApp</span></a>
 <script>
+// Reutiliza as fotos aprovadas da página inicial sem duplicar os arquivos.
+for(const category of ['celulares','informatica']){
+ const photo=document.querySelector('#view-inicio .choice[href="#'+category+'"] .choice-photo');
+ const hero=document.querySelector('#view-'+category+' .route-head .choice-art');
+ if(photo&&hero) hero.replaceWith(photo.cloneNode(true));
+}
 const btn=document.querySelector('.mobile-menu'),nav=document.querySelector('nav'),headerCta=document.querySelector('.header-cta');
 const menuUse=btn.querySelector('use'),floatingWa=document.querySelector('.floating-whatsapp');
 const floatingMessages={inicio:'Olá, Big Tech! Vim pelo site e gostaria de informações sobre atendimento.',celulares:'Olá, Big Tech! Vim pelo site e gostaria de atendimento para meu celular.',informatica:'Olá, Big Tech! Vim pelo site e gostaria de atendimento para meu computador ou notebook.'};
